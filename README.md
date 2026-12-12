@@ -5,11 +5,7 @@ It is based on this [tutorial].
 
 Additionally, it also showcase:
 
-- how to make [haskell-language-server] available in `ob shell`: see 
-  [default.nix](./default.nix)
-- how to integrate and use [tailwindcss] with [reflex] (based on the repository 
-  [obelisk-tailwind-example])
-- how to do some [basic routing](./frontend/src/Frontend.hs) from the frontend
+- how to integrate and use [tailwindcss] with [reflex]
 - how to [call Javascript from Haskell](./frontend/src/Javascript.hs)
 - how to access the [local storage](./frontend/src/LocalStorage.hs) from 
   Haskell
@@ -17,36 +13,25 @@ Additionally, it also showcase:
 
 # Getting started
 
-Open a shell with the [obelisk] available:
+The toolchain is provided by a Nix flake. Open a shell with it:
 
 ```bash
-$ ./shell-obelisk.sh
+$ nix develop
 ```
 
-Run the web app with instant recompilation when any file is changed:
+Run the web app with [jsaddle-warp]. [ghcid] reloads it when any file is 
+changed:
 
 ```bash
-$ ob run
+$ just native-dev
 ```
 
-Then open http://localhost:8000 in your browser to see the app in action.
+Then open `http://localhost:3000` in Chrome to see the app in action (this 
+doesn't work with Firefox). Reload the page after a change.
 
-Create the android application:
-
-```bash
-$ nix-build -A android.frontend -o result-android
-```
-
-Plug your android phone and install the application (needs USB debugging):
-
-```bash
-$ ./result-android/bin/deploy
-```
-
-[haskell-language-server]: https://github.com/haskell/haskell-language-server
-[obelisk-tailwind-example]: https://github.com/obsidiansystems/obelisk-tailwind-example
+[ghcid]: https://github.com/ndmitchell/ghcid
+[jsaddle-warp]: https://hackage.haskell.org/package/jsaddle-warp
 [obelisk]: https://github.com/obsidiansystems/obelisk
 [reflex]: https://reflex-frp.org/
 [tailwindcss]: https://tailwindcss.com/
 [tutorial]: https://reflex-frp.org/tutorial
-

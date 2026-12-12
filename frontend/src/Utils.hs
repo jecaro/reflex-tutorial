@@ -10,27 +10,17 @@ module Utils
   )
 where
 
-import Common.Route (FrontendRoute (..), title, url)
 import Data.Text (Text)
 import qualified Data.Text as T
-import Obelisk.Route (R)
-import Obelisk.Route.Frontend (RouteToUrl, SetRoute, routeLinkAttr)
 import Reflex.Dom.Core
+import Route (Route)
+import qualified Route
 
-routeLink' ::
-  ( RouteToUrl (R FrontendRoute) m,
-    SetRoute t (R FrontendRoute) m,
-    DomBuilder t m,
-    Prerender t m
-  ) =>
-  FrontendRoute a ->
-  m ()
+routeLink' :: (DomBuilder t m, Route.Set t m) => Route -> m ()
 routeLink' route =
-  routeLinkAttr
-    ("class" =: buttonClasses)
-    (url route)
+  Route.link ("class" =: buttonClasses) route
     . text
-    $ title route
+    $ Route.title route
 
 button' :: DomBuilder t m => Text -> m (Event t ())
 button' label = do

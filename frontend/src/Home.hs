@@ -3,23 +3,13 @@
 
 module Home (home) where
 
-import Common.Route (FrontendRoute (..))
-import Control.Monad (forM_, unless)
-import Data.Some (Some (..), withSome)
-import Data.Universe (universe)
-import Obelisk.Route.Frontend (R, RouteToUrl, SetRoute)
-import Reflex.Dom.Core
+import Control.Monad (forM_)
+import Reflex.Dom.Core hiding (Home)
+import Route (Route (..))
+import qualified Route
 import Utils (routeLink')
 
-home ::
-  ( DomBuilder t m,
-    SetRoute t (R FrontendRoute) m,
-    RouteToUrl (R FrontendRoute) m,
-    Prerender t m
-  ) =>
-  m ()
-home = do
+home :: (DomBuilder t m, Route.Set t m) => m ()
+home =
   elAttr "div" ("class" =: "flex flex-col items-center space-y-4") $
-    forM_ universe $ \route ->
-      unless (route == Some FrontendRoute_Home) $
-        withSome route routeLink'
+    forM_ [succ Home ..] routeLink'

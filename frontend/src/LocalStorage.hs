@@ -12,7 +12,7 @@ import JSDOM (currentWindowUnchecked)
 import JSDOM.Generated.Storage (getItem, removeItem, setItem)
 import JSDOM.Generated.Window (getLocalStorage)
 import JSDOM.Types (FromJSString, Storage, ToJSString)
-import Language.Javascript.JSaddle (JSM, liftJSM)
+import Language.Javascript.JSaddle (JSM, MonadJSM, liftJSM)
 import Reflex.Dom.Core
 import Utils (button', inputClasses, oneColumnClasses)
 
@@ -35,9 +35,8 @@ clear key = getLocalStorage' >>= flip removeItem key
 
 localStorage ::
   ( DomBuilder t m,
-    Prerender t0 m,
-    PerformEvent t (Client m),
-    Prerender t m,
+    PerformEvent t m,
+    MonadJSM (Performable m),
     PostBuild t m,
     MonadHold t m
   ) =>
@@ -50,8 +49,7 @@ localStorage =
         <$> inputElement (def & initialAttributes .~ ("class" =: inputClasses))
     saveButton <- button' "save"
 
-    prerender_ (pure ())
-      . performEvent_
+    performEvent_
       -- save the current value of the input
       . fmap (liftJSM . save location)
       -- convert the click event to an event that contains the current value of
@@ -60,20 +58,13 @@ localStorage =
 
     loadButton <- button' "load"
     loadedValue :: Event t (Maybe Text) <-
-      -- fire the javascript event when the load button is clicked by converting
-      -- that Dynamic Event to the final Event
-      fmap switchDyn
-        . prerender (pure never)
-        -- returns a dynamic attached to the button event and which value is
-        -- the event of the javascript call
-        . performEvent
+      performEvent
         -- load the value from localStorage
         . fmap (liftJSM . const (load location))
         $ loadButton
 
     clearButton <- button' "clear"
-    prerender_ (pure ())
-      . performEvent_
+    performEvent_
       . fmap (liftJSM . const (clear location))
       $ clearButton
 

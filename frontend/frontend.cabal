@@ -1,72 +1,72 @@
+cabal-version: 2.4
 name: frontend
 version: 0.1
-cabal-version: >= 1.8
 build-type: Simple
 
+common defaults
+  default-language: Haskell2010
+  ghc-options:
+    -Wall
+    -O
+    -fno-show-valid-hole-fits
+    -Wincomplete-record-updates
+    -Wincomplete-uni-patterns
+    -Wpartial-fields
+    -Widentities
+    -Wredundant-constraints
+    -Wmissing-deriving-strategies
+
 library
+  import: defaults
   hs-source-dirs: src
-  build-depends: base
-               , containers
-               , common
-               , dependent-sum
-               , obelisk-frontend
-               , obelisk-route
-               , jsaddle
-               , jsaddle-dom
-               , reflex-dom-core
-               , obelisk-executable-config-lookup
-               , obelisk-generated-static
-               , lens
-               , some
-               , text
-               , universe
+  build-depends:
+    base,
+    containers,
+    ghcjs-dom,
+    jsaddle,
+    jsaddle-dom,
+    lens,
+    reflex-dom-core,
+    text,
+    transformers,
+
   exposed-modules:
     Frontend
-  other-modules: Home
-               , Javascript
-               , LocalStorage
-               , TicTacToe
-               , Tutorial1
-               , Tutorial10
-               , Tutorial11
-               , Tutorial2
-               , Tutorial3
-               , Tutorial4
-               , Tutorial5
-               , Tutorial6
-               , Tutorial7
-               , Tutorial8
-               , Tutorial9
-               , Utils
-  ghc-options: -Wall -O -fno-show-valid-hole-fits
-               -- unsafe code
-               -Wincomplete-record-updates -Wincomplete-uni-patterns -Wpartial-fields
-               -- unneeded code
-               -Widentities -Wredundant-constraints
-  if impl(ghc >= 8.8)
-    ghc-options:
-               -Wmissing-deriving-strategies
+    Route
+
+  other-modules:
+    Home
+    Javascript
+    LocalStorage
+    TicTacToe
+    Tutorial1
+    Tutorial10
+    Tutorial11
+    Tutorial2
+    Tutorial3
+    Tutorial4
+    Tutorial5
+    Tutorial6
+    Tutorial7
+    Tutorial8
+    Tutorial9
+    Utils
 
 executable frontend
-  main-is: main.hs
-  hs-source-dirs: src-bin
-  build-depends: base
-               , common
-               , obelisk-frontend
-               , obelisk-route
-               , reflex-dom
-               , obelisk-generated-static
-               , frontend
-  ghc-options: -Wall -O -fno-show-valid-hole-fits -threaded
-               -- unsafe code
-               -Wincomplete-record-updates -Wincomplete-uni-patterns -Wpartial-fields
-               -- unneeded code
-               -Widentities -Wredundant-constraints
-  if impl(ghc >= 8.8)
-    ghc-options:
-               -Wmissing-deriving-strategies
-  if impl(ghcjs)
-    ghc-options: -dedupe
-    cpp-options: -DGHCJS_BROWSER
-  if os(darwin)
-    ghc-options: -dynamic
+  import: defaults
+  main-is: Main.hs
+  build-depends:
+    base,
+    frontend,
+    reflex-dom-core,
+
+  hs-source-dirs: src-bin-ghc
+  ghc-options: -threaded
+  build-depends:
+    bytestring,
+    http-types,
+    jsaddle-warp,
+    wai,
+    wai-app-static,
+    warp,
+    websockets,
