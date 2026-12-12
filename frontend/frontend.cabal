@@ -60,13 +60,24 @@ executable frontend
     frontend,
     reflex-dom-core,
 
-  hs-source-dirs: src-bin-ghc
-  ghc-options: -threaded
-  build-depends:
-    bytestring,
-    http-types,
-    jsaddle-warp,
-    wai,
-    wai-app-static,
-    warp,
-    websockets,
+  if arch(wasm32)
+    hs-source-dirs: src-bin-wasm
+    build-depends:
+      ghc-experimental,
+      jsaddle-wasm,
+
+    ghc-options:
+      -no-hs-main
+      -optl-mexec-model=reactor
+      "-optl-Wl,--export=hs_start"
+  else
+    hs-source-dirs: src-bin-ghc
+    ghc-options: -threaded
+    build-depends:
+      bytestring,
+      http-types,
+      jsaddle-warp,
+      wai,
+      wai-app-static,
+      warp,
+      websockets,

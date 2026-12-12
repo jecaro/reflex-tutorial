@@ -13,22 +13,50 @@ Additionally, it also showcase:
 
 # Getting started
 
-The toolchain is provided by a Nix flake. Open a shell with it:
+The app is a fully client-side single-page app compiled to WebAssembly with the 
+GHC WebAssembly backend. The toolchain is provided by a Nix flake wrapping 
+[ghc-wasm-meta].
+
+## Dev workflow - native GHC for fast iteration
+
+The default shell uses a native GHC toolchain with [jsaddle-warp] to run the 
+app in the browser without a WebAssembly compile step. [ghcid] reloads it when 
+any file is changed:
 
 ```bash
-$ nix develop
-```
-
-Run the web app with [jsaddle-warp]. [ghcid] reloads it when any file is 
-changed:
-
-```bash
+$ nix develop .#native
 $ just native-dev
 ```
 
 Then open `http://localhost:3000` in Chrome to see the app in action (this 
 doesn't work with Firefox). Reload the page after a change.
 
+## Dev workflow - WebAssembly
+
+To test the web app compiled to WebAssembly:
+
+```bash
+$ nix develop .#wasm
+$ just wasm-run
+```
+
+This builds the CSS, compiles the frontend to WebAssembly and starts a server 
+at `http://localhost:3000`.
+
+## Nix build
+
+```bash
+$ nix build
+```
+
+Produces an optimised, self-contained web app in `result/`. From the `.#wasm` 
+shell, serve it with:
+
+```bash
+$ node serve.mjs result
+```
+
+[ghc-wasm-meta]: https://gitlab.haskell.org/ghc/ghc-wasm-meta
 [ghcid]: https://github.com/ndmitchell/ghcid
 [jsaddle-warp]: https://hackage.haskell.org/package/jsaddle-warp
 [obelisk]: https://github.com/obsidiansystems/obelisk
