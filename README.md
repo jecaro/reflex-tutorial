@@ -2,8 +2,8 @@
 
 [![nix][status-nix-png]][status-nix]
 
-This repository is a playground for me to learn FRP in Haskell with [reflex]. 
-It is based on this [tutorial].
+ This repository is a playground for me to learn FRP in Haskell with [reflex]. 
+ It is based on this [tutorial].
 
 Additionally, it also showcase:
 
