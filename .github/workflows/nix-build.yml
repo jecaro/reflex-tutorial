@@ -1,0 +1,23 @@
+name: "nix"
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Install nix
+      uses: cachix/install-nix-action@v32
+
+    - name: Install cachix
+      uses: cachix/cachix-action@v18
+      with:
+        name: jecaro
+
+    - name: Build reflex-tutorial
+      run: nix build .#frontend-native .#default

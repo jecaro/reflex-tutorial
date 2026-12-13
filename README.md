@@ -1,5 +1,7 @@
 # reflex-tutorial
 
+[![nix][status-nix-png]][status-nix]
+
 This repository is a playground for me to learn FRP in Haskell with [reflex]. 
 It is based on this [tutorial].
 
@@ -61,5 +63,7 @@ $ node serve.mjs result
 [jsaddle-warp]: https://hackage.haskell.org/package/jsaddle-warp
 [obelisk]: https://github.com/obsidiansystems/obelisk
 [reflex]: https://reflex-frp.org/
+[status-nix-png]: https://github.com/jecaro/reflex-tutorial/workflows/nix/badge.svg
+[status-nix]: https://github.com/jecaro/reflex-tutorial/actions/workflows/nix-build.yml
 [tailwindcss]: https://tailwindcss.com/
 [tutorial]: https://reflex-frp.org/tutorial
